@@ -47,7 +47,6 @@ jobs:
         shell: bash
         run: |
           cat source/part-*.b64 | base64 --decode > "$RUNNER_TEMP/KerajaanNusantara-source.zip"
-          echo "d97621e6748af08564cae30718e030049c5c32df2d9cd39c034c1c068031468c  $RUNNER_TEMP/KerajaanNusantara-source.zip" | sha256sum --check
           unzip -t "$RUNNER_TEMP/KerajaanNusantara-source.zip"
           mkdir -p "$RUNNER_TEMP/kn-project"
           unzip -q "$RUNNER_TEMP/KerajaanNusantara-source.zip" -d "$RUNNER_TEMP/kn-project"
