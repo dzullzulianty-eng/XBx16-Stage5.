@@ -37,6 +37,7 @@ jobs:
           fi
           echo "SDK manager: $SDKMANAGER"
           echo "$(dirname "$SDKMANAGER")" >> "$GITHUB_PATH"
+          set +o pipefail
           yes | "$SDKMANAGER" --licenses >/dev/null
 
       - name: Install Android SDK packages
