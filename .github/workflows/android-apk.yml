@@ -46,10 +46,9 @@ jobs:
       - name: Reassemble project ZIP from repository chunks
         shell: bash
         run: |
-          cat source/part-*.b64 | base64 --decode > "$RUNNER_TEMP/KerajaanNusantara-source.zip"
-          unzip -t "$RUNNER_TEMP/KerajaanNusantara-source.zip"
+          unzip -t candidate/KerajaanNusantara-candidate.zip
           mkdir -p "$RUNNER_TEMP/kn-project"
-          unzip -q "$RUNNER_TEMP/KerajaanNusantara-source.zip" -d "$RUNNER_TEMP/kn-project"
+          unzip -q candidate/KerajaanNusantara-candidate.zip -d "$RUNNER_TEMP/kn-project"
 
       - name: Build debug APK
         working-directory: ${{ runner.temp }}/kn-project/KerajaanNusantara
