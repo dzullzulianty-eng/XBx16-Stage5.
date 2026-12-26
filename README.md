@@ -1,56 +1,54 @@
 # Kerajaan Nusantara
 
-Game strategi kerajaan 2D untuk Android, dibuat dengan Java dan Android Canvas. Repositori ini disiapkan sebagai **build uji pertama** agar permainan bisa dicoba sebelum pengembangan fitur berikutnya.
+Game simulasi strategi kerajaan 2D untuk Android, dibuat dengan Java dan Android Canvas.
 
-## Status proyek
+## Build uji Android
 
-- Platform: Android native
-- Orientasi: landscape
-- Minimum Android: 8.0 (API 26)
-- Compile/target SDK: 34
+<badge>Debug APK</badge>
+
+- Status build: **berhasil**
+- Workflow: [Android APK](https://github.com/dzullzulianty-eng/XBx16-Stage5./actions)
+- Package: `com.kerajaan.game`
+- Versi: `1.0` (versionCode 1)
+- Minimum Android: **8.0 (API 26)**
+- Target SDK: 34
+- Orientasi permainan: landscape
 - Mode: offline
-- Build: APK Debug melalui GitHub Actions
-- Kode gameplay dari ZIP yang diberikan dipertahankan; perubahan tahap ini hanya melengkapi kemasan proyek dan otomasi build.
 
-## Cara mendapatkan APK
+Build uji ini mempertahankan sistem permainan dari sumber Java: peta enam wilayah, simulasi pangan/emas/kayu, penduduk, pajak, pembangunan, AI musuh, dan pertempuran.
 
-1. Buka tab **Actions** repositori ini.
-2. Pilih workflow **Android APK**.
-3. Buka run terbaru dan pastikan statusnya **Success**.
-4. Di bagian **Artifacts**, unduh `KerajaanNusantara-debug-apk`.
-5. Ekstrak ZIP artifact dan instal `app-debug.apk` di HP Android.
-6. Bila diminta, izinkan pemasangan aplikasi dari sumber yang digunakan untuk membuka APK.
+## Mengunduh dan memasang
 
-APK ini adalah build debug untuk pengujian, bukan rilis Play Store. Artifact disimpan selama 14 hari oleh GitHub Actions.
+1. Buka [hasil build yang berhasil](https://github.com/dzullzulianty-eng/XBx16-Stage5./actions/runs/51940616621).
+2. Gulir ke bagian **Artifacts**.
+3. Unduh `KerajaanNusantara-debug-apk`.
+4. Ekstrak ZIP artifact, lalu buka `app-debug.apk` di HP Android.
+5. Bila muncul peringatan, izinkan pemasangan aplikasi dari sumber yang sedang digunakan.
 
-## Kontrol permainan
+APK ini adalah build debug untuk pengujian, bukan rilis Play Store. Artifact GitHub tersimpan sampai 25 Januari 2027.
 
-- Pilih tingkat kesulitan ketika permainan dimulai.
-- Ketuk wilayah pada peta untuk melihat informasi dan tindakan.
-- Geser satu jari untuk memindahkan peta.
-- Cubit dua jari untuk memperbesar atau memperkecil peta.
-- Gunakan tombol kecepatan dan jeda untuk mengatur waktu simulasi.
-- Gunakan tindakan rekrutmen, pajak, bangunan, serta penyerangan wilayah sesuai sumber daya dan kondisi kerajaan.
+## Build ulang
 
-## Struktur sumber
+Setiap push ke branch `main` akan menjalankan GitHub Actions. Build dapat dimulai manual melalui tab **Actions** → **Android APK** → **Run workflow**.
 
-Arsip proyek Android lengkap disimpan sebagai potongan Base64 di folder `source/`. Workflow menyatukan potongan tersebut, memeriksa SHA-256 arsip, mengekstraknya, lalu menjalankan `clean assembleDebug`. Cara ini dipakai agar arsip ZIP asli bisa disimpan melalui GitHub Contents API tanpa mengubah file gameplay.
-
-## Build lokal
-
-Perlu JDK 17, Android SDK platform 34, Android Build Tools 34.0.0, `curl`, dan `unzip`.
-
-Dari folder proyek Android:
+Untuk build lokal, gunakan JDK 17 dan Android SDK platform 34:
 
 ```bash
-chmod +x gradlew
+chmod +x ./gradlew
 ./gradlew --no-daemon clean assembleDebug
 ```
 
-APK akan dibuat di `app/build/outputs/apk/debug/app-debug.apk`.
+APK dibuat di `app/build/outputs/apk/debug/app-debug.apk`.
 
-## Catatan
+## Struktur proyek
 
-- Jika build gagal, lihat log pada tab **Actions**; jangan menganggap APK siap dipasang sampai workflow berstatus **Success**.
-- Simpan salinan data permainan sebelum menguji versi berikutnya.
-- Tahap ini belum menambahkan peta, bangunan, atau mekanisme gameplay baru.
+- `app/src/main/java/com/kerajaan/game/GameView.java`: layar, input, ekonomi dan simulasi utama.
+- `Terrain.java`: peta dan lingkungan.
+- `Art.java`: ilustrasi bangunan dan kastil.
+- `Kingdom.java`: pembangunan dan ekonomi.
+- `Battle.java`: simulasi pertempuran.
+- `MainActivity.java`: entry point Android.
+
+## Catatan pengujian
+
+Build telah berhasil dikompilasi, diverifikasi oleh Android Asset Packaging Tool, dan diunggah sebagai artifact GitHub Actions. Pengujian pemasangan pada perangkat fisik belum dilakukan; hasil instalasi dan performa tetap perlu diuji pada HP Android.
