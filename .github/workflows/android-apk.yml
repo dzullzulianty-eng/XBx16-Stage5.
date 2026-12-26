@@ -1,0 +1,53 @@
+name: Android APK
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: Build Kerajaan Nusantara debug APK
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Java 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Set up Android SDK
+        uses: android-actions/setup-android@v3
+
+      - name: Install Android SDK packages
+        run: sdkmanager --install "platforms;android-34" "build-tools;34.0.0"
+
+      - name: Reassemble project ZIP from repository chunks
+        shell: bash
+        run: |
+          cat source/part-*.b64 | base64 --decode > "$RUNNER_TEMP/KerajaanNusantara-source.zip"
+          echo "d97621e6748af08564cae30718e030049c5c32df2d9cd39c034c1c068031468c  $RUNNER_TEMP/KerajaanNusantara-source.zip" | sha256sum --check
+          unzip -t "$RUNNER_TEMP/KerajaanNusantara-source.zip"
+          mkdir -p "$RUNNER_TEMP/kn-project"
+          unzip -q "$RUNNER_TEMP/KerajaanNusantara-source.zip" -d "$RUNNER_TEMP/kn-project"
+
+      - name: Build debug APK
+        working-directory: ${{ runner.temp }}/kn-project/KerajaanNusantara
+        run: |
+          chmod +x ./gradlew
+          ./gradlew --no-daemon --stacktrace clean assembleDebug
+
+      - name: Upload APK artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: KerajaanNusantara-debug-apk
+          path: ${{ runner.temp }}/kn-project/KerajaanNusantara/app/build/outputs/apk/debug/app-debug.apk
+          if-no-files-found: error
+          retention-days: 14
